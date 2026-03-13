@@ -1,0 +1,11 @@
+torch
+torchvision
+numpy
+pandas
+pillow
+scikit-learn
+lightgbm
+bayesian-optimization
+joblib
+pyyaml
+matplotlib
