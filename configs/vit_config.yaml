@@ -1,0 +1,25 @@
+data:
+  image_dir: "data/images"
+  annotation_csv: "data/annotations.csv"
+  image_size: 224
+  val_ratio: 0.2
+
+model:
+  model_name: "vit_s"        # 支持: vit_xs / vit_s / vit_m
+  use_multi_scale: true       # 是否启用 MultiscaleLocalFusion
+  shuffle_groups: 2           # channel shuffle 分组数
+  drop_rate: 0.0
+  drop_path_rate: 0.1
+
+train:
+  use_gpu: true
+  seed: 42
+  batch_size: 16
+  num_workers: 2
+  epochs: 30
+  lr: 0.0003
+  weight_decay: 0.0001
+  save_dir: "artifacts/vit"
+
+gradcam:
+  export_example: true
