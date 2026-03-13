@@ -1,0 +1,45 @@
+data:
+  image_dir: "data/images"
+  annotation_csv: "data/annotations.csv"
+  image_size: 224
+  val_ratio: 0.2
+
+runtime:
+  use_gpu: true
+  seed: 42
+  num_workers: 2
+
+feature:
+  batch_size: 32
+  save_dir: "artifacts/features"
+  param_scaler_path: "artifacts/features/param_scaler.pkl"
+
+  cnn_backbone: "resnet18"          # resnet18/resnet50
+  vit_model_name: "vit_s"            # 复用已训练好的 PowderVisionNet
+  vit_checkpoint: "artifacts/vit/best.pt"
+
+  vis_out_dim: 256
+  process_out_dim: 64
+  fused_dim: 256
+  use_gating: true
+
+quality_predictor:
+  save_dir: "artifacts/quality_predictor"
+  lgb_params:
+    learning_rate: 0.03
+    n_estimators: 500
+    num_leaves: 31
+    subsample: 0.9
+    colsample_bytree: 0.9
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+
+process_bounds:
+  spread_speed: [200.0, 400.0]
+  layer_thickness: [20.0, 100.0]
+  powder_flow: [0.08, 0.50]
+
+bo:
+  n_init: 5
+  n_iter: 20
+  report_path: "artifacts/bo_report.json"
